@@ -3,11 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>PROGRES UPLOAD ZI B12</title>
-
 <style>
-
 *{
     box-sizing:border-box;
 }
@@ -23,23 +20,24 @@ body{
     background:#123b6d;
     color:white;
     text-align:center;
-    padding:25px;
+    padding:25px 16px;
 }
 
 .header h1{
     margin:0;
-    font-size:36px;
+    font-size:34px;
 }
 
 .header h2{
     margin:8px 0;
-    font-size:22px;
+    font-size:20px;
     font-weight:500;
 }
 
 .live{
     margin-top:10px;
     font-size:14px;
+    line-height:1.6;
 }
 
 .container{
@@ -50,7 +48,7 @@ body{
 
 .cards{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
     gap:15px;
 }
 
@@ -61,426 +59,483 @@ body{
     font-weight:bold;
 }
 
-.blue{
-    background:#dbeafe;
-}
-
-.yellow{
-    background:#fef3c7;
-}
-
-.red{
-    background:#fee2e2;
-}
-
-.gray{
-    background:#e5e7eb;
-}
+.blue{ background:#dbeafe; color:#1e3a8a; }
+.yellow{ background:#fef3c7; color:#92400e; }
+.red{ background:#fee2e2; color:#991b1b; }
+.green{ background:#dcfce7; color:#166534; }
+.gray{ background:#e5e7eb; color:#1f2937; }
 
 .value{
     font-size:32px;
     margin-bottom:5px;
 }
 
+.controls{
+    margin-top:20px;
+}
+
+#searchBox{
+    width:100%;
+    padding:12px 14px;
+    border-radius:8px;
+    border:1px solid #cbd5e1;
+    margin-bottom:15px;
+    font-size:14px;
+}
+
+.filter-bar{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.filter-btn{
+    padding:10px 14px;
+    border:1px solid #cbd5e1;
+    background:white;
+    color:#1f2937;
+    cursor:pointer;
+    border-radius:8px;
+    font-weight:600;
+    font-size:13px;
+}
+
+.filter-btn:hover{
+    background:#e2e8f0;
+}
+
+.filter-btn.active{
+    background:#123b6d;
+    color:white;
+    border-color:#123b6d;
+}
+
+.reset-btn{
+    margin-left:auto;
+    padding:10px 14px;
+    border:1px solid #fca5a5;
+    background:#fff1f2;
+    color:#991b1b;
+    cursor:pointer;
+    border-radius:8px;
+    font-weight:600;
+    font-size:13px;
+}
+
+.reset-btn:hover{
+    background:#fee2e2;
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
 table{
     width:100%;
     border-collapse:collapse;
     background:white;
-    margin-top:20px;
+    margin-top:10px;
 }
 
 th{
     background:#123b6d;
     color:white;
-    padding:10px;
+    padding:12px 10px;
+    cursor:pointer;
+    user-select:none;
+    text-align:left;
+}
+
+th:hover{
+    background:#0f2f57;
 }
 
 td{
-    padding:8px;
-    border:1px solid #ddd;
+    padding:10px;
+    border:1px solid #e2e8f0;
     vertical-align:top;
+    font-size:14px;
 }
 
-.status-blue{
-    background:#eff6ff;
-}
+.status-blue{ background:#eff6ff; }
+.status-yellow{ background:#fffbeb; }
+.status-red{ background:#fef2f2; }
+.status-green{ background:#f0fdf4; }
+.status-gray{ background:#f8fafc; }
 
-.status-yellow{
-    background:#fffbeb;
-}
-
-.status-red{
-    background:#fef2f2;
+.detail-note{
+    margin-top:4px;
+    font-size:12px;
+    color:#475569;
 }
 
 .footer{
     padding:20px;
     text-align:center;
     color:#64748b;
+    font-size:13px;
 }
 
 .empty{
     background:white;
-    padding:40px;
+    padding:40px 20px;
     text-align:center;
     margin-top:20px;
     border-radius:12px;
+    border:1px solid #e2e8f0;
 }
-
 </style>
-
 </head>
 <body>
 
 <div class="header">
-
-<h1>PROGRES UPLOAD ZI B12</h1>
-
-<h2>LAPAS KELAS III SULIKI</h2>
-
-<div class="live">
-
-🟢 LIVE MONITORING
-
-<br>
-
-Update Terakhir:
-<span id="lastUpdate"></span>
-
-</div>
-
+    <h1>PROGRES UPLOAD ZI B12</h1>
+    <h2>LAPAS KELAS III SULIKI</h2>
+    <div class="live">
+        🟢 LIVE MONITORING<br>
+        Update Terakhir: <span id="lastUpdate">Belum ada sinkronisasi</span>
+    </div>
 </div>
 
 <div class="container">
+    <div class="cards">
+        <div class="card blue">
+            <div class="value" id="belumCount">0</div>
+            Belum Ada Data
+        </div>
+        <div class="card yellow">
+            <div class="value" id="tungguCount">0</div>
+            Menunggu Evaluasi
+        </div>
+        <div class="card red">
+            <div class="value" id="tidakCount">0</div>
+            Tidak Sesuai
+        </div>
+        <div class="card green">
+            <div class="value" id="sesuaiCount">0</div>
+            Sesuai
+        </div>
+        <div class="card gray">
+            <div class="value" id="totalCount">0</div>
+            Total Data Dukung
+        </div>
+    </div>
 
-<div class="cards">
+    <div class="controls">
+        <input
+            type="text"
+            id="searchBox"
+            placeholder="Cari RK, Data Dukung, Koordinator, atau keterangan..."
+        >
 
-<div class="card blue">
-    <div class="value" id="belumCount">0</div>
-    Belum Ada Data
-</div>
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterData('ALL', this)">Semua</button>
+            <button class="filter-btn" onclick="filterData('BELUM', this)">🔵 Belum Ada Data</button>
+            <button class="filter-btn" onclick="filterData('MENUNGGU', this)">🟡 Menunggu Evaluasi</button>
+            <button class="filter-btn" onclick="filterData('TIDAK', this)">🔴 Tidak Sesuai</button>
+            <button class="filter-btn" onclick="filterData('SESUAI', this)">🟢 Sesuai</button>
+            <button class="reset-btn" onclick="clearSavedData()">Hapus Data Tersimpan</button>
+        </div>
+    </div>
 
-<div class="card yellow">
-    <div class="value" id="tungguCount">0</div>
-    Menunggu Evaluasi
-</div>
-
-<div class="card red">
-    <div class="value" id="tidakCount">0</div>
-    Tidak Sesuai
-</div>
-
-<div class="card gray">
-    <div class="value" id="totalCount">0</div>
-    Total Data Dukung
-</div>
-
-</div>
-
-<div style="margin-top:20px;">
-
-<input
-    type="text"
-    id="searchBox"
-    placeholder="Cari RK, Data Dukung atau Koordinator..."
-    style="
-        width:100%;
-        padding:12px;
-        border-radius:8px;
-        border:1px solid #ccc;
-        margin-bottom:15px;
-    "
->
-
-<div
-    style="
-        display:flex;
-        gap:10px;
-        margin-bottom:15px;
-        flex-wrap:wrap;
-    "
->
-
-<button onclick="filterData('ALL')">
-Semua
-</button>
-
-<button onclick="filterData('BELUM')">
-🔵 Belum Ada Data
-</button>
-
-<button onclick="filterData('MENUNGGU')">
-🟡 Menunggu Evaluasi
-</button>
-
-<button onclick="filterData('TIDAK')">
-🔴 Tidak Sesuai
-</button>
-
-</div>
-
-</div>
-
-<div id="dashboardContent"></div>
-
+    <div id="dashboardContent"></div>
 </div>
 
 <div class="footer">
-
-STAR RB Dashboard • GitHub Pages
-
+    STAR RB Dashboard • GitHub Pages
 </div>
 
 <script>
-
-function updateTime(){
-
-    const now = new Date();
-
-    document.getElementById(
-        "lastUpdate"
-    ).innerHTML =
-    now.toLocaleString(
-        "id-ID"
-    ) + " WIB";
-
-}
-
-updateTime();
-
+const STORAGE_KEY = 'star_rb_b12_dashboard_data';
 let data = [];
+let syncedAt = null;
+let activeStatus = 'ALL';
+let searchKeyword = '';
+let sortField = null;
+let sortAsc = true;
 
-try{
-
-    data =
-        window.name
-        ? JSON.parse(window.name)
-        : [];
-
-}
-catch(err){
-
-    console.error(
-        'Gagal membaca data',
-        err
-    );
-
-    data = [];
-
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
-console.log(
-    'Data diterima:',
-    data
-);
-let filteredData =
-    [...data];
+function normalizeStatus(raw) {
+    const s = String(raw || '').toUpperCase();
+    if (s.includes('BELUM')) return 'BELUM';
+    if (s.includes('TIDAK')) return 'TIDAK';
+    if (s.includes('MENUNGGU')) return 'MENUNGGU';
+    if (s.includes('SESUAI')) return 'SESUAI';
+    return 'UNKNOWN';
+}
 
-function renderDashboard(){
-
-    const container =
-    document.getElementById(
-        'dashboardContent'
-    );
-
-    if(!data.length){
-
-        container.innerHTML =
-        `
-        <div class="empty">
-        <h3>
-        Belum ada data diterima dari STAR RB
-        </h3>
-        <p>
-        Jalankan bookmark
-        "📊 Sync Dashboard ZI"
-        dari halaman STAR RB.
-        </p>
-        </div>
-        `;
-
+function updateTime(isoString) {
+    const el = document.getElementById('lastUpdate');
+    if (!isoString) {
+        el.textContent = 'Belum ada sinkronisasi';
         return;
     }
+    const d = new Date(isoString);
+    if (Number.isNaN(d.getTime())) {
+        el.textContent = String(isoString);
+        return;
+    }
+    el.textContent = d.toLocaleString('id-ID') + ' WIB';
+}
+
+function decodeBase64Url(b64url) {
+    let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function applyPayload(payload, persist = true) {
+    let items = [];
+    let ts = new Date().toISOString();
+
+    if (Array.isArray(payload)) {
+        items = payload;
+    } else if (payload && Array.isArray(payload.items)) {
+        items = payload.items;
+        if (payload.syncedAt) ts = payload.syncedAt;
+    } else {
+        return false;
+    }
+
+    data = items;
+    syncedAt = ts;
+
+    if (persist) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ syncedAt, items }));
+        } catch (err) {
+            console.warn('Gagal menyimpan ke localStorage:', err);
+        }
+    }
+
+    updateTime(syncedAt);
+    renderDashboard();
+    return true;
+}
+
+function loadFromHash() {
+    const hash = window.location.hash || '';
+    if (!hash.startsWith('#data=')) return false;
+
+    try {
+        const encoded = hash.slice(6);
+        const payload = decodeBase64Url(encoded);
+        const ok = applyPayload(payload, true);
+        if (ok && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        return ok;
+    } catch (err) {
+        console.error('Gagal membaca data dari URL hash:', err);
+        return false;
+    }
+}
+
+function loadInitialData() {
+    if (loadFromHash()) return;
+
+    if (window.name) {
+        try {
+            const parsed = JSON.parse(window.name);
+            if (applyPayload(parsed, true)) {
+                window.name = '';
+                return;
+            }
+        } catch (err) {
+            console.warn('window.name bukan JSON valid:', err);
+        }
+    }
+
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (applyPayload(parsed, false)) return;
+        }
+    } catch (err) {
+        console.warn('Gagal membaca localStorage:', err);
+    }
+
+    updateTime(null);
+    renderDashboard();
+}
+
+function getFilteredData() {
+    const kw = searchKeyword.trim().toLowerCase();
+
+    let result = data.filter(item => {
+        const statusKey = normalizeStatus(item.status);
+        if (activeStatus !== 'ALL' && statusKey !== activeStatus) {
+            return false;
+        }
+        if (!kw) return true;
+        return (
+            String(item.rk || '').toLowerCase().includes(kw) ||
+            String(item.dokumen || '').toLowerCase().includes(kw) ||
+            String(item.koordinator || '').toLowerCase().includes(kw) ||
+            String(item.detail || '').toLowerCase().includes(kw)
+        );
+    });
+
+    if (sortField) {
+        result = [...result].sort((a, b) => {
+            const x = String(a[sortField] || '');
+            const y = String(b[sortField] || '');
+            return sortAsc
+                ? x.localeCompare(y, 'id', { numeric: true, sensitivity: 'base' })
+                : y.localeCompare(x, 'id', { numeric: true, sensitivity: 'base' });
+        });
+    }
+
+    return result;
+}
+
+function renderDashboard() {
+    const container = document.getElementById('dashboardContent');
 
     let belum = 0;
     let tunggu = 0;
     let tidak = 0;
+    let sesuai = 0;
 
-    data.forEach(item=>{
-
-        if(
-            item.status.includes(
-                'BELUM'
-            )
-        ){
-            belum++;
-        }
-        else if(
-            item.status.includes(
-                'TIDAK'
-            )
-        ){
-            tidak++;
-        }
-        else{
-            tunggu++;
-        }
-
+    data.forEach(item => {
+        const st = normalizeStatus(item.status);
+        if (st === 'BELUM') belum++;
+        else if (st === 'TIDAK') tidak++;
+        else if (st === 'MENUNGGU') tunggu++;
+        else if (st === 'SESUAI') sesuai++;
     });
 
-    document.getElementById(
-        'belumCount'
-    ).innerText =
-    belum;
+    document.getElementById('belumCount').textContent = belum;
+    document.getElementById('tungguCount').textContent = tunggu;
+    document.getElementById('tidakCount').textContent = tidak;
+    document.getElementById('sesuaiCount').textContent = sesuai;
+    document.getElementById('totalCount').textContent = data.length;
 
-    document.getElementById(
-        'tungguCount'
-    ).innerText =
-    tunggu;
-
-    document.getElementById(
-        'tidakCount'
-    ).innerText =
-    tidak;
-
-    document.getElementById(
-        'totalCount'
-    ).innerText =
-    data.length;
-
-    let html =
-    `
-    <table>
-
-    <thead>
-    <tr>
-    <th onclick="sortData('rk')">
-RK ↕
-</th>
-
-<th onclick="sortData('dokumen')">
-Data Dukung ↕
-</th>
-
-<th onclick="sortData('koordinator')">
-Koordinator ↕
-</th>
-
-<th onclick="sortData('status')">
-Status ↕
-</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    `;
-
-    filteredData.forEach(item=>{
-
-        let cls = '';
-
-        let badge =
-        item.status;
-
-        if(
-            item.status.includes(
-                'BELUM'
-            )
-        ){
-            cls = 'status-blue';
-            badge =
-            '🔵 Belum Ada Data';
-        }
-        else if(
-            item.status.includes(
-                'TIDAK'
-            )
-        ){
-            cls = 'status-red';
-            badge =
-            '🔴 Tidak Sesuai';
-        }
-        else{
-            cls = 'status-yellow';
-            badge =
-            '🟡 Menunggu Evaluasi';
-        }
-
-        html +=
-        `
-        <tr class="${cls}">
-            <td>${item.rk}</td>
-            <td>${item.dokumen}</td>
-            <td>${item.koordinator}</td>
-            <td>${badge}</td>
-        </tr>
+    if (!data.length) {
+        container.innerHTML = `
+            <div class="empty">
+                <h3>Belum ada data diterima dari STAR RB</h3>
+                <p>Buka halaman Data Dukung STAR RB, lalu klik bookmark <strong>📊 Sync Dashboard ZI</strong> di Microsoft Edge.</p>
+            </div>
         `;
-    });
+        return;
+    }
 
-    html +=
-    `
-    </tbody>
-    </table>
+    const filteredData = getFilteredData();
+
+    let rowsHtml = '';
+    if (!filteredData.length) {
+        rowsHtml = `
+            <tr>
+                <td colspan="4" style="text-align:center;padding:24px;color:#64748b;">
+                    Tidak ada data yang cocok dengan filter atau pencarian.
+                </td>
+            </tr>
+        `;
+    } else {
+        filteredData.forEach(item => {
+            const st = normalizeStatus(item.status);
+            let cls = 'status-gray';
+            let badge = '⚪ ' + escapeHtml(item.status || 'Tidak Diketahui');
+
+            if (st === 'BELUM') {
+                cls = 'status-blue';
+                badge = '🔵 Belum Ada Data';
+            } else if (st === 'TIDAK') {
+                cls = 'status-red';
+                badge = '🔴 Tidak Sesuai';
+            } else if (st === 'MENUNGGU') {
+                cls = 'status-yellow';
+                badge = '🟡 Menunggu Evaluasi';
+            } else if (st === 'SESUAI') {
+                cls = 'status-green';
+                badge = '🟢 Sesuai';
+            }
+
+            const detailHtml = item.detail
+                ? `<div class="detail-note">${escapeHtml(item.detail)}</div>`
+                : '';
+
+            rowsHtml += `
+                <tr class="${cls}">
+                    <td>${escapeHtml(item.rk || '-')}</td>
+                    <td>${escapeHtml(item.dokumen || '-')}</td>
+                    <td>${escapeHtml(item.koordinator || '-')}</td>
+                    <td><strong>${badge}</strong>${detailHtml}</td>
+                </tr>
+            `;
+        });
+    }
+
+    container.innerHTML = `
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th onclick="sortData('rk')">RK ↕</th>
+                        <th onclick="sortData('dokumen')">Data Dukung ↕</th>
+                        <th onclick="sortData('koordinator')">Koordinator ↕</th>
+                        <th onclick="sortData('status')">Status ↕</th>
+                    </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+            </table>
+        </div>
     `;
-
-    container.innerHTML =
-    html;
-
 }
 
-renderDashboard();
-function filterData(status){
-
-    if(status === 'ALL'){
-
-        filteredData =
-            [...data];
-
-    }
-
-    else{
-
-        filteredData =
-            data.filter(item =>
-                item.status.includes(status)
-            );
-
-    }
-
+function filterData(status, btn) {
+    activeStatus = status;
+    document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+    if (btn) btn.classList.add('active');
     renderDashboard();
-
 }
-let asc = true;
 
-function sortData(field){
-
-    filteredData.sort((a,b)=>{
-
-        const x =
-            (a[field] || '')
-            .toString()
-            .toLowerCase();
-
-        const y =
-            (b[field] || '')
-            .toString()
-            .toLowerCase();
-
-        if(asc){
-            return x.localeCompare(y);
-        }
-
-        return y.localeCompare(x);
-
-    });
-
-    asc = !asc;
-
-    renderDashboard();
+function sortData(field) {
+    if (sortField === field) {
+        sortAsc = !sortAsc;
+    } else {
+        sortField = field;
+        sortAsc = true;
     }
-);    
+    renderDashboard();
+}
+
+function clearSavedData() {
+    localStorage.removeItem(STORAGE_KEY);
+    data = [];
+    syncedAt = null;
+    updateTime(null);
+    renderDashboard();
+}
+
+document.getElementById('searchBox').addEventListener('input', function () {
+    searchKeyword = this.value;
+    renderDashboard();
+});
+
+window.addEventListener('hashchange', loadFromHash);
+window.addEventListener('message', function (event) {
+    if (event.data && event.data.type === 'STAR_RB_DATA') {
+        applyPayload(event.data.payload, true);
+    }
+});
+
+loadInitialData();
 </script>
-
 
 </body>
 </html>
