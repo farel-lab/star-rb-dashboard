@@ -215,13 +215,24 @@ updateTime();
 </script>
 <script>
 
-const params =
-new URLSearchParams(
-    window.location.search
-);
+let data = [];
 
-const raw =
-params.get('data');
+try {
+
+    data =
+        window.name
+        ? JSON.parse(window.name)
+        : [];
+
+}
+catch(err){
+
+    console.error(
+        'Gagal membaca data',
+        err
+    );
+
+}
 
 let data = [];
 
