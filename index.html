@@ -1,23 +1,218 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Dashboard STAR RB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PROGRES UPLOAD ZI B12</title>
+
 <style>
-body{
-    font-family: Segoe UI, sans-serif;
-    text-align:center;
-    padding:50px;
+
+*{
+    box-sizing:border-box;
 }
+
+body{
+    margin:0;
+    font-family:Segoe UI,Arial,sans-serif;
+    background:#f5f7fb;
+    color:#1f2937;
+}
+
+.header{
+    background:#123b6d;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.header h1{
+    margin:0;
+    font-size:36px;
+}
+
+.header h2{
+    margin:8px 0;
+    font-size:22px;
+    font-weight:500;
+}
+
+.live{
+    margin-top:10px;
+    font-size:14px;
+}
+
+.container{
+    max-width:1600px;
+    margin:auto;
+    padding:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.card{
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.blue{
+    background:#dbeafe;
+}
+
+.yellow{
+    background:#fef3c7;
+}
+
+.red{
+    background:#fee2e2;
+}
+
+.gray{
+    background:#e5e7eb;
+}
+
+.value{
+    font-size:32px;
+    margin-bottom:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:20px;
+}
+
+th{
+    background:#123b6d;
+    color:white;
+    padding:10px;
+}
+
+td{
+    padding:8px;
+    border:1px solid #ddd;
+}
+
+.footer{
+    padding:20px;
+    text-align:center;
+    color:#64748b;
+}
+
 </style>
+
 </head>
 <body>
+
+<div class="header">
 
 <h1>PROGRES UPLOAD ZI B12</h1>
 
 <h2>LAPAS KELAS III SULIKI</h2>
 
-<p>Dashboard GitHub Pages berhasil aktif.</p>
+<div class="live">
+
+🟢 LIVE MONITORING
+
+<br>
+
+Update Terakhir:
+<span id="lastUpdate"></span>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="cards">
+
+<div class="card blue">
+<div class="value">14</div>
+Belum Ada Data
+</div>
+
+<div class="card yellow">
+<div class="value">13</div>
+Menunggu Evaluasi
+</div>
+
+<div class="card red">
+<div class="value">1</div>
+Tidak Sesuai
+</div>
+
+<div class="card gray">
+<div class="value">28</div>
+Total Data Dukung
+</div>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>RK</th>
+<th>Data Dukung</th>
+<th>Koordinator</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>RK.3.7</td>
+<td>Laporan Kegiatan</td>
+<td>BIRO PERENCANAAN DAN KEUANGAN</td>
+<td>🔵 Belum Ada Data</td>
+</tr>
+
+<tr>
+<td>RK.20.15</td>
+<td>Dokumen Data Dukung Penilaian Maladministrasi</td>
+<td>BIRO SDM APARATUR, ORGANISASI DAN KETATALAKSANAAN</td>
+<td>🔴 Tidak Sesuai</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="footer">
+
+STAR RB Dashboard • GitHub Pages
+
+</div>
+
+<script>
+
+function updateTime(){
+
+    const now = new Date();
+
+    document.getElementById(
+        "lastUpdate"
+    ).innerHTML =
+    now.toLocaleString(
+        "id-ID"
+    ) + " WIB";
+
+}
+
+updateTime();
+
+</script>
 
 </body>
 </html>
