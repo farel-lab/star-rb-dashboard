@@ -223,16 +223,28 @@ new URLSearchParams(
 const raw =
 params.get('data');
 
-const data =
-raw
-? JSON.parse(
-    decodeURIComponent(raw)
-)
-: [];
+let data = [];
+
+try {
+
+    data = raw
+        ? JSON.parse(
+            decodeURIComponent(raw)
+          )
+        : [];
+
+} catch(err){
+
+    console.error(
+        'Gagal membaca data:',
+        err
+    );
+
+    data = [];
+}
 
 console.log(data);
 
-console.log(data);
 
 </script>
 </body>
