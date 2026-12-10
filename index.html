@@ -189,37 +189,7 @@ Update Terakhir:
         border-radius:8px;
         border:1px solid #ccc;
         margin-bottom:15px;
-let asc = true;
-
-function sortData(field){
-
-    filteredData.sort((a,b)=>{
-
-        const x =
-            (a[field] || '')
-            .toString()
-            .toLowerCase();
-
-        const y =
-            (b[field] || '')
-            .toString()
-            .toLowerCase();
-
-        if(asc){
-
-            return x.localeCompare(y);
-
-        }
-
-        return y.localeCompare(x);
-
-    });
-
-    asc = !asc;
-
-    renderDashboard();
-
-}    "
+    "
 >
 
 <div
@@ -480,43 +450,37 @@ function filterData(status){
     renderDashboard();
 
 }
-</script>
-document
-.getElementById(
-    'searchBox'
-)
-.addEventListener(
-    'keyup',
-    function(){
+let asc = true;
 
-        const keyword =
-            this.value
+function sortData(field){
+
+    filteredData.sort((a,b)=>{
+
+        const x =
+            (a[field] || '')
+            .toString()
             .toLowerCase();
 
-        filteredData =
-            data.filter(item =>
+        const y =
+            (b[field] || '')
+            .toString()
+            .toLowerCase();
 
-                item.rk
-                .toLowerCase()
-                .includes(keyword)
+        if(asc){
+            return x.localeCompare(y);
+        }
 
-                ||
+        return y.localeCompare(x);
 
-                item.dokumen
-                .toLowerCase()
-                .includes(keyword)
+    });
 
-                ||
+    asc = !asc;
 
-                item.koordinator
-                .toLowerCase()
-                .includes(keyword)
-
-            );
-
-        renderDashboard();
-
+    renderDashboard();
     }
-);
+);    
+</script>
+
+
 </body>
 </html>
