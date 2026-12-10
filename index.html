@@ -189,7 +189,37 @@ Update Terakhir:
         border-radius:8px;
         border:1px solid #ccc;
         margin-bottom:15px;
-    "
+let asc = true;
+
+function sortData(field){
+
+    filteredData.sort((a,b)=>{
+
+        const x =
+            (a[field] || '')
+            .toString()
+            .toLowerCase();
+
+        const y =
+            (b[field] || '')
+            .toString()
+            .toLowerCase();
+
+        if(asc){
+
+            return x.localeCompare(y);
+
+        }
+
+        return y.localeCompare(x);
+
+    });
+
+    asc = !asc;
+
+    renderDashboard();
+
+}    "
 >
 
 <div
@@ -273,6 +303,8 @@ console.log(
     'Data diterima:',
     data
 );
+let filteredData =
+    [...data];
 
 function renderDashboard(){
 
@@ -352,17 +384,28 @@ function renderDashboard(){
 
     <thead>
     <tr>
-    <th>RK</th>
-    <th>Data Dukung</th>
-    <th>Koordinator</th>
-    <th>Status</th>
+    <th onclick="sortData('rk')">
+RK ↕
+</th>
+
+<th onclick="sortData('dokumen')">
+Data Dukung ↕
+</th>
+
+<th onclick="sortData('koordinator')">
+Koordinator ↕
+</th>
+
+<th onclick="sortData('status')">
+Status ↕
+</th>
     </tr>
     </thead>
 
     <tbody>
     `;
 
-    data.forEach(item=>{
+    filteredData.forEach(item=>{
 
         let cls = '';
 
@@ -416,8 +459,64 @@ function renderDashboard(){
 }
 
 renderDashboard();
+function filterData(status){
 
+    if(status === 'ALL'){
+
+        filteredData =
+            [...data];
+
+    }
+
+    else{
+
+        filteredData =
+            data.filter(item =>
+                item.status.includes(status)
+            );
+
+    }
+
+    renderDashboard();
+
+}
 </script>
+document
+.getElementById(
+    'searchBox'
+)
+.addEventListener(
+    'keyup',
+    function(){
 
+        const keyword =
+            this.value
+            .toLowerCase();
+
+        filteredData =
+            data.filter(item =>
+
+                item.rk
+                .toLowerCase()
+                .includes(keyword)
+
+                ||
+
+                item.dokumen
+                .toLowerCase()
+                .includes(keyword)
+
+                ||
+
+                item.koordinator
+                .toLowerCase()
+                .includes(keyword)
+
+            );
+
+        renderDashboard();
+
+    }
+);
 </body>
 </html>
