@@ -43,7 +43,7 @@ body{
 }
 
 .container{
-    max-width:1600px;
+    max-width:1800px;
     margin:auto;
     padding:20px;
 }
@@ -98,12 +98,33 @@ th{
 td{
     padding:8px;
     border:1px solid #ddd;
+    vertical-align:top;
+}
+
+.status-blue{
+    background:#eff6ff;
+}
+
+.status-yellow{
+    background:#fffbeb;
+}
+
+.status-red{
+    background:#fef2f2;
 }
 
 .footer{
     padding:20px;
     text-align:center;
     color:#64748b;
+}
+
+.empty{
+    background:white;
+    padding:40px;
+    text-align:center;
+    margin-top:20px;
+    border-radius:12px;
 }
 
 </style>
@@ -135,57 +156,30 @@ Update Terakhir:
 <div class="cards">
 
 <div class="card blue">
-<div class="value">14</div>
-Belum Ada Data
+    <div class="value" id="belumCount">0</div>
+    Belum Ada Data
 </div>
 
 <div class="card yellow">
-<div class="value">13</div>
-Menunggu Evaluasi
+    <div class="value" id="tungguCount">0</div>
+    Menunggu Evaluasi
 </div>
 
 <div class="card red">
-<div class="value">1</div>
-Tidak Sesuai
+    <div class="value" id="tidakCount">0</div>
+    Tidak Sesuai
 </div>
 
 <div class="card gray">
-<div class="value">28</div>
-Total Data Dukung
+    <div class="value" id="totalCount">0</div>
+    Total Data Dukung
 </div>
 
 </div>
 
-<table>
+<div id="dashboardContent">
 
-<thead>
-<tr>
-<th>RK</th>
-<th>Data Dukung</th>
-<th>Koordinator</th>
-<th>Status</th>
-</tr>
-</thead>
-
-<tbody>
-
-<tr>
-<td>RK.3.7</td>
-<td>Laporan Kegiatan</td>
-<td>BIRO PERENCANAAN DAN KEUANGAN</td>
-<td>🔵 Belum Ada Data</td>
-</tr>
-
-<tr>
-<td>RK.20.15</td>
-<td>Dokumen Data Dukung Penilaian Maladministrasi</td>
-<td>BIRO SDM APARATUR, ORGANISASI DAN KETATALAKSANAAN</td>
-<td>🔴 Tidak Sesuai</td>
-</tr>
-
-</tbody>
-
-</table>
+</div>
 
 </div>
 
@@ -212,12 +206,9 @@ function updateTime(){
 
 updateTime();
 
-</script>
-<script>
-
 let data = [];
 
-try {
+try{
 
     data =
         window.name
@@ -232,31 +223,159 @@ catch(err){
         err
     );
 
+    data = [];
+
 }
 
-let data = [];
+console.log(
+    'Data diterima:',
+    data
+);
 
-try {
+function renderDashboard(){
 
-    data = raw
-        ? JSON.parse(
-            decodeURIComponent(raw)
-          )
-        : [];
-
-} catch(err){
-
-    console.error(
-        'Gagal membaca data:',
-        err
+    const container =
+    document.getElementById(
+        'dashboardContent'
     );
 
-    data = [];
+    if(!data.length){
+
+        container.innerHTML =
+        `
+        <div class="empty">
+        <h3>
+        Belum ada data diterima dari STAR RB
+        </h3>
+        <p>
+        Jalankan bookmark
+        "📊 Sync Dashboard ZI"
+        dari halaman STAR RB.
+        </p>
+        </div>
+        `;
+
+        return;
+    }
+
+    let belum = 0;
+    let tunggu = 0;
+    let tidak = 0;
+
+    data.forEach(item=>{
+
+        if(
+            item.status.includes(
+                'BELUM'
+            )
+        ){
+            belum++;
+        }
+        else if(
+            item.status.includes(
+                'TIDAK'
+            )
+        ){
+            tidak++;
+        }
+        else{
+            tunggu++;
+        }
+
+    });
+
+    document.getElementById(
+        'belumCount'
+    ).innerText =
+    belum;
+
+    document.getElementById(
+        'tungguCount'
+    ).innerText =
+    tunggu;
+
+    document.getElementById(
+        'tidakCount'
+    ).innerText =
+    tidak;
+
+    document.getElementById(
+        'totalCount'
+    ).innerText =
+    data.length;
+
+    let html =
+    `
+    <table>
+
+    <thead>
+    <tr>
+    <th>RK</th>
+    <th>Data Dukung</th>
+    <th>Koordinator</th>
+    <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    `;
+
+    data.forEach(item=>{
+
+        let cls = '';
+
+        let badge =
+        item.status;
+
+        if(
+            item.status.includes(
+                'BELUM'
+            )
+        ){
+            cls = 'status-blue';
+            badge =
+            '🔵 Belum Ada Data';
+        }
+        else if(
+            item.status.includes(
+                'TIDAK'
+            )
+        ){
+            cls = 'status-red';
+            badge =
+            '🔴 Tidak Sesuai';
+        }
+        else{
+            cls = 'status-yellow';
+            badge =
+            '🟡 Menunggu Evaluasi';
+        }
+
+        html +=
+        `
+        <tr class="${cls}">
+            <td>${item.rk}</td>
+            <td>${item.dokumen}</td>
+            <td>${item.koordinator}</td>
+            <td>${badge}</td>
+        </tr>
+        `;
+    });
+
+    html +=
+    `
+    </tbody>
+    </table>
+    `;
+
+    container.innerHTML =
+    html;
+
 }
 
-console.log(data);
-
+renderDashboard();
 
 </script>
+
 </body>
 </html>
