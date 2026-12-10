@@ -213,6 +213,27 @@ function updateTime(){
 updateTime();
 
 </script>
+<script>
 
+const params =
+new URLSearchParams(
+    window.location.search
+);
+
+const raw =
+params.get('data');
+
+const data =
+raw
+? JSON.parse(
+    decodeURIComponent(raw)
+)
+: [];
+
+console.log(data);
+
+console.log(data);
+
+</script>
 </body>
 </html>
